@@ -21,7 +21,7 @@ test.describe('FAQ page', () => {
   test('should expand a question to reveal its answer and collapse it again', async ({ page }) => {
     await page.goto('/');
 
-    await page.getByRole('link', { name: 'FAQ' }).click();
+    await page.getByRole('navigation').first().getByRole('link', { name: 'FAQ' }).click();
 
     await expect(page).toHaveURL(/.*faq/);
     await expect(
