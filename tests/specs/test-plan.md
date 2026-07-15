@@ -332,6 +332,20 @@ Sample Web App — a React application with React Router that provides routes su
       1. Step: Navigate to / and click the "Learn More" link within `<main>` (getByRole('main').getByRole('link', { name: 'Learn More' }))
         Expectation: The URL changes to /about and the "About Us" heading (level 1) is visible
 
+### About
+34. **About page renders content sections, the dynamic copyright-year line, and keeps an interactive contact form** — `tests/about.spec.ts`
+    - Preconditions: None — `/about` is a public route rendered from static component markup (the copyright year is derived at runtime via `new Date().getFullYear()` in `About.js`); no auth or seeded data required, and the contact form is client-only, so there is nothing to create or clean up.
+    - Postconditions: None.
+    - Step/Expectation Pairs:
+      1. Step: Navigate to / and click the "About" navbar link
+        Expectation: URL changes to /about and the "About Us" heading (level 1) is visible
+      2. Step: Inspect the About content sections (Our Team, team members, Tech Stack and its badges)
+        Expectation: The "Our Team" (level 2), "Kashish Gupta" (level 3), and "Copilot" (level 3) headings are visible; the "Tech Stack" (level 2) heading is visible; and the tech list contains "React 18", "React Router v6", "Playwright", and "CSS3"
+      3. Step: Read the established/copyright line (`#about-established`)
+        Expectation: The line is visible and reads `Serving developers since 2024 · © <currentYear> SampleApp`, where `<currentYear>` is computed in-test via `new Date().getFullYear()` (mirrors the component's runtime logic so the assertion does not rot across years); it contains the static "Serving developers since 2024" text, the `©` symbol, and "SampleApp"
+      4. Step: Fill the contact form (Name, Email, Message) and click "Send Message"
+        Expectation: The page stays on /about with the "About Us" heading (level 1) still visible (the form submit is prevented; no navigation)
+
 ### Not Found
 26. **Unknown route renders the 404 page and "Back to Home" recovers to the landing page** — `tests/not-found.spec.ts`
     - Preconditions: None — any unmatched route renders the catch-all NotFound page (`path="*"` in `App.js`); public, no auth or seeded data. Nothing to create or clean up.
