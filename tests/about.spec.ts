@@ -1,10 +1,10 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('About page', () => {
-  test('should display content sections and keep an interactive contact form', async ({ page }) => {
+  test('should display content sections, the dynamic copyright-year line, and keep an interactive contact form', async ({ page }) => {
     await page.goto('/');
 
-    await page.getByRole('link', { name: 'About' }).click();
+    await page.getByRole('navigation').first().getByRole('link', { name: 'About' }).click();
 
     await expect(page).toHaveURL(/.*about/);
     await expect(page.getByRole('heading', { name: 'About Us', level: 1 })).toBeVisible();
@@ -19,6 +19,13 @@ test.describe('About page', () => {
     await expect(techStack.getByRole('listitem').filter({ hasText: 'React Router v6' })).toBeVisible();
     await expect(techStack.getByRole('listitem').filter({ hasText: 'Playwright' })).toBeVisible();
     await expect(techStack.getByRole('listitem').filter({ hasText: 'CSS3' })).toBeVisible();
+
+    const currentYear = new Date().getFullYear();
+    const established = page.locator('#about-established');
+    await expect(established).toBeVisible();
+    await expect(established).toHaveText(
+      `Serving developers since 2024 \u00b7 \u00a9 ${currentYear} SampleApp`
+    );
 
     await page.getByRole('textbox', { name: 'Name' }).fill('Test User');
     await page.getByRole('textbox', { name: 'Email' }).fill('test.user@example.com');
