@@ -5,7 +5,7 @@ test.describe('Navigation', () => {
     await page.goto('/login');
 
     await expect(page.getByRole('link', { name: 'SampleApp' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Home' })).toBeVisible();
+    await expect(page.getByRole('navigation').first().getByRole('link', { name: 'Home' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Login' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Dashboard' })).toBeVisible();
 
@@ -20,7 +20,7 @@ test.describe('Navigation', () => {
     await page.goto('/dashboard');
     await expect(page).toHaveURL(/.*dashboard/);
 
-    await page.getByRole('link', { name: 'Home' }).click();
+    await page.getByRole('navigation').first().getByRole('link', { name: 'Home' }).click();
     await expect(page).toHaveURL('/');
 
     await page.goto('/login');

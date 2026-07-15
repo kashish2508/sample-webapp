@@ -24,7 +24,7 @@ test.describe('Site footer', () => {
       await page.goto(route);
       const footer = page.getByRole('contentinfo');
       await expect(footer).toBeVisible();
-      await expect(footer).toHaveText(copyright);
+      await expect(footer.locator('p').filter({ hasText: '©' })).toHaveText(copyright);
     });
   }
 
@@ -32,7 +32,7 @@ test.describe('Site footer', () => {
     await page.goto('/this-route-does-not-exist');
     const footer = page.getByRole('contentinfo');
     await expect(footer).toBeVisible();
-    await expect(footer).toHaveText(copyright);
+    await expect(footer.locator('p').filter({ hasText: '©' })).toHaveText(copyright);
   });
 
   test('exposes exactly one contentinfo landmark with the copyright symbol', async ({ page }) => {
